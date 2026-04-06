@@ -1,0 +1,129 @@
+# Zush Themes Manifest
+# This file is used by zush-prompt to discover available themes
+version = 1
+
+[[themes]]
+name = "aurora"
+description = "Aurora Borealis inspired theme with flowing ethereal colors"
+author = "Zush"
+theme_version = "1.0.0"
+
+[[themes]]
+name = "boulevard"
+description = "Sunset boulevard theme with mixed pill and triangle separators"
+author = "Zush"
+theme_version = "1.0.0"
+
+[[themes]]
+name = "catppuccin"
+description = "Catppuccin Mocha powerline theme with smooth color transitions"
+author = "Zush"
+theme_version = "1.0.0"
+
+[[themes]]
+name = "cyberpunk"
+description = "Neon-drenched cyberpunk aesthetic with hot pinks and electric blues"
+author = "Zush"
+theme_version = "1.0.0"
+
+[[themes]]
+name = "dcs"
+description = "Oh My Posh DCS-inspired theme with powerline segments"
+author = "Zush"
+theme_version = "2.1.0"
+
+[[themes]]
+name = "ember"
+description = "Fiery theme with inverted triangle separators"
+author = "Zush"
+theme_version = "1.0.0"
+
+[[themes]]
+name = "frost"
+description = "Icy cool theme with pill-shaped segments"
+author = "Zush"
+theme_version = "1.0.0"
+
+[[themes]]
+name = "galaxy"
+description = "Deep space cosmic theme with nebula colors and stardust"
+author = "Zush"
+theme_version = "1.0.0"
+
+[[themes]]
+name = "hacker"
+description = "Elite hacker terminal with amber CRT vibes and green phosphor"
+author = "Zush"
+theme_version = "1.0.0"
+
+[[themes]]
+name = "matrix"
+description = "The Matrix-inspired green phosphor terminal aesthetic"
+author = "Zush"
+theme_version = "1.0.0"
+
+[[themes]]
+name = "midnight"
+description = "Elegant dark purple theme with inverted triangle separators"
+author = "Zush"
+theme_version = "1.0.0"
+
+[[themes]]
+name = "minimal"
+description = "Clean and simple single-line prompt"
+author = "Zush"
+theme_version = "2.0.0"
+
+[[themes]]
+name = "neon"
+description = "Bright electric neon colors that pop off the screen"
+author = "Zush"
+theme_version = "1.0.0"
+
+[[themes]]
+name = "ocean-deep"
+description = "Deep sea bioluminescent theme with pill separators"
+author = "Zush"
+theme_version = "1.0.0"
+
+[[themes]]
+name = "powerline"
+description = "Classic powerline prompt with beautiful colors"
+author = "Zush"
+theme_version = "3.1.0"
+
+[[themes]]
+name = "radioactive"
+description = "Toxic radioactive hacker theme with pill separators"
+author = "Zush"
+theme_version = "1.0.0"
+
+[[themes]]
+name = "remote"
+description = "Colorful powerline theme for SSH/remote sessions"
+author = "Zush"
+theme_version = "1.0.0"
+
+[[themes]]
+name = "split"
+description = "Split prompt with powerline left and info right"
+author = "Zush"
+theme_version = "1.0.0"
+
+[[themes]]
+name = "starship"
+description = "Starship-inspired minimal prompt with context-aware modules"
+author = "Zush"
+theme_version = "1.0.0"
+
+[[themes]]
+name = "synthwave"
+description = "80s retro synthwave aesthetic with sunset colors and chrome"
+author = "Zush"
+theme_version = "1.0.0"
+
+[[themes]]
+name = "vaporwave"
+description = "90s vaporwave aesthetic with pastel colors and retro vibes"
+author = "Zush"
+theme_version = "1.0.0"

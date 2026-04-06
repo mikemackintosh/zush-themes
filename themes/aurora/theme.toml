@@ -1,0 +1,60 @@
+# Aurora Theme - Northern Lights Magic
+# Inspired by the Aurora Borealis with flowing greens, purples, and blues
+# Ethereal and calming with nature-inspired colors
+
+name = "aurora"
+description = "Aurora Borealis inspired theme with flowing ethereal colors"
+author = "Zush"
+version = "1.0.0"
+
+[colors]
+bg_dark = "#0b0f14"
+bg_segment = "#101820"
+aurora_green = "#78ffd6"
+aurora_teal = "#00d4aa"
+aurora_blue = "#007cf0"
+aurora_purple = "#a855f7"
+aurora_pink = "#ff7eb6"
+aurora_cyan = "#7afcff"
+ice_white = "#e8f4f8"
+snow = "#f0f8ff"
+starlight = "#c9d1d9"
+midnight = "#161b22"
+frost = "#88c0d0"
+glacier = "#5e81ac"
+red_dawn = "#ff6b6b"
+fg_dark = "#0b0f14"
+
+[symbols]
+# Soft rounded separators for ethereal flowing look
+sep_round = "\ue0b4"
+sep_round_left = "\ue0b6"
+
+# Icons
+prompt_arrow = "❯"
+git_icon = ""
+star = "✦"
+sparkle = "✧"
+folder = ""
+
+[templates]
+main = """\
+(fg midnight)@sep_round_left(/fg)\
+(bg midnight)(fg aurora_teal) @star (/fg)(fg ice_white)(b){{time}}(/b)(/fg)(fg aurora_teal) @star (/fg)(/bg)\
+(bg aurora_green)(fg midnight)@sep_round(/fg)(/bg)\
+(bg aurora_green)(fg fg_dark) @sparkle (/fg)(/bg)\
+(bg aurora_blue)(fg aurora_green)@sep_round(/fg)(/bg)\
+(bg aurora_blue)(fg ice_white) @folder {{pwd_short}} (/fg)(/bg)\
+{{#if git_branch}}\
+(bg aurora_purple)(fg aurora_blue)@sep_round(/fg)(/bg)\
+(bg aurora_purple)(fg snow) @git_icon {{git_branch}}{{#if (gt git_modified 0)}} (fg aurora_pink)◇{{git_modified}}(/fg){{/if}}{{#if (gt git_staged 0)}} (fg aurora_cyan)+{{git_staged}}(/fg){{/if}}{{#if (gt git_untracked 0)}} (fg starlight)?{{git_untracked}}(/fg){{/if}} (/fg)(/bg)\
+(fg aurora_purple)@sep_round(/fg)\
+{{else}}\
+(fg aurora_blue)@sep_round(/fg)\
+{{/if}}
+(fg glacier)～～(/fg)
+{{#if (eq exit_code 0)}}(fg aurora_green)❯(/fg)(fg aurora_teal)❯(/fg)(fg aurora_cyan)❯(/fg) {{else}}(fg red_dawn)[{{exit_code}}] ❯❯❯(/fg) {{/if}}"""
+
+transient = """(fg glacier){{time}}(/fg) {{#if (eq exit_code 0)}}(fg glacier)❯(/fg) {{else}}(fg red_dawn)❯(/fg) {{/if}}"""
+
+right = ""

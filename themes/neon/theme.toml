@@ -1,0 +1,56 @@
+# Neon Theme - Electric Nights
+# Pure neon colors that pop off the screen
+# Bright, bold, and impossible to ignore
+
+name = "neon"
+description = "Bright electric neon colors that pop off the screen"
+author = "Zush"
+version = "1.0.0"
+
+[colors]
+bg_dark = "#0d0d0d"
+bg_segment = "#1a1a1a"
+neon_green = "#39ff14"
+neon_pink = "#ff1493"
+neon_cyan = "#00ffff"
+neon_yellow = "#ffff00"
+neon_orange = "#ff6600"
+neon_purple = "#bf00ff"
+neon_red = "#ff0040"
+electric_white = "#f0f0f0"
+gray = "#404040"
+fg_dark = "#0d0d0d"
+
+[symbols]
+# Sharp powerline arrows for bold electric look
+sep_arrow = "\ue0b0"
+sep_arrow_left = "\ue0b2"
+
+# Icons
+prompt_arrow = "»"
+git_icon = ""
+lambda = "λ"
+folder = ""
+bolt = "⚡"
+
+[templates]
+main = """\
+(fg bg_segment)@sep_arrow_left(/fg)\
+(bg bg_segment)(fg neon_cyan) @bolt (/fg)(fg neon_yellow)(b){{time}}(/b)(/fg)(fg neon_cyan) @bolt (/fg)(/bg)\
+(bg neon_green)(fg bg_segment)@sep_arrow(/fg)(/bg)\
+(bg neon_green)(fg fg_dark) @lambda (/fg)(/bg)\
+(bg neon_pink)(fg neon_green)@sep_arrow(/fg)(/bg)\
+(bg neon_pink)(fg electric_white) @folder {{pwd_short}} (/fg)(/bg)\
+{{#if git_branch}}\
+(bg neon_cyan)(fg neon_pink)@sep_arrow(/fg)(/bg)\
+(bg neon_cyan)(fg fg_dark) @git_icon {{git_branch}}{{#if (gt git_modified 0)}} (fg neon_orange)●{{git_modified}}(/fg){{/if}}{{#if (gt git_staged 0)}} (fg neon_green)+{{git_staged}}(/fg){{/if}}{{#if (gt git_untracked 0)}} ?{{git_untracked}}{{/if}} (/fg)(/bg)\
+(fg neon_cyan)@sep_arrow(/fg)\
+{{else}}\
+(fg neon_pink)@sep_arrow(/fg)\
+{{/if}}
+(fg gray)⚡(/fg)
+{{#if (eq exit_code 0)}}(fg neon_green)»(/fg)(fg neon_cyan)»(/fg)(fg neon_pink)»(/fg) {{else}}(fg neon_red)⟨{{exit_code}}⟩ »»»(/fg) {{/if}}"""
+
+transient = """(fg gray){{time}}(/fg) {{#if (eq exit_code 0)}}(fg gray)»(/fg) {{else}}(fg neon_red)»(/fg) {{/if}}"""
+
+right = ""

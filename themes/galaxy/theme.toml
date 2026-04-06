@@ -1,0 +1,59 @@
+# Galaxy Theme - Cosmic Wonder
+# Inspired by deep space, nebulae, and the cosmos
+# Deep purples, blues, with stardust and cosmic highlights
+
+name = "galaxy"
+description = "Deep space cosmic theme with nebula colors and stardust"
+author = "Zush"
+version = "1.0.0"
+
+[colors]
+bg_void = "#0a0a12"
+bg_nebula = "#12101f"
+nebula_purple = "#9d4edd"
+nebula_pink = "#ff6b9d"
+nebula_blue = "#4361ee"
+cosmic_cyan = "#4cc9f0"
+stardust = "#ffd93d"
+starlight = "#e2e8f0"
+supernova = "#ff4d6d"
+pulsar_green = "#7ae582"
+nova_orange = "#ff8c42"
+dark_matter = "#1a1a2e"
+comet = "#a5b4fc"
+white = "#ffffff"
+fg_dark = "#0a0a12"
+
+[symbols]
+# Soft rounded separators for dreamy cosmic look
+sep_round = "\ue0b4"
+sep_round_left = "\ue0b6"
+
+# Icons
+prompt_arrow = "⟩"
+git_icon = ""
+star = "★"
+sparkle = "✦"
+folder = ""
+
+[templates]
+main = """\
+(fg dark_matter)@sep_round_left(/fg)\
+(bg dark_matter)(fg stardust) @star (/fg)(fg comet)(b){{time}}(/b)(/fg)(fg stardust) @star (/fg)(/bg)\
+(bg nebula_purple)(fg dark_matter)@sep_round(/fg)(/bg)\
+(bg nebula_purple)(fg white) @sparkle (/fg)(/bg)\
+(bg nebula_blue)(fg nebula_purple)@sep_round(/fg)(/bg)\
+(bg nebula_blue)(fg starlight) @folder {{pwd_short}} (/fg)(/bg)\
+{{#if git_branch}}\
+(bg cosmic_cyan)(fg nebula_blue)@sep_round(/fg)(/bg)\
+(bg cosmic_cyan)(fg fg_dark) @git_icon {{git_branch}}{{#if (gt git_modified 0)}} (fg nova_orange)☄{{git_modified}}(/fg){{/if}}{{#if (gt git_staged 0)}} (fg pulsar_green)+{{git_staged}}(/fg){{/if}}{{#if (gt git_untracked 0)}} ?{{git_untracked}}{{/if}} (/fg)(/bg)\
+(fg cosmic_cyan)@sep_round(/fg)\
+{{else}}\
+(fg nebula_blue)@sep_round(/fg)\
+{{/if}}
+(fg comet)✧(/fg)
+{{#if (eq exit_code 0)}}(fg nebula_purple)⟩(/fg)(fg nebula_pink)⟩(/fg)(fg cosmic_cyan)⟩(/fg) {{else}}(fg supernova)☄ {{exit_code}} ⟩⟩⟩(/fg) {{/if}}"""
+
+transient = """(fg comet){{time}}(/fg) {{#if (eq exit_code 0)}}(fg comet)⟩(/fg) {{else}}(fg supernova)⟩(/fg) {{/if}}"""
+
+right = ""

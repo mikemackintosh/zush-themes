@@ -1,0 +1,59 @@
+# Vaporwave Theme - A E S T H E T I C
+# Inspired by 90s nostalgia, VHS glitches, and late-night computing
+# Pastel pinks, teals, and purples with retro vibes
+
+name = "vaporwave"
+description = "90s vaporwave aesthetic with pastel colors and retro vibes"
+author = "Zush"
+version = "1.0.0"
+
+[colors]
+bg_dark = "#1a1a2e"
+bg_segment = "#16213e"
+vapor_pink = "#ff71ce"
+vapor_cyan = "#01cdfe"
+vapor_purple = "#b967ff"
+vapor_blue = "#05ffa1"
+vapor_yellow = "#fffb96"
+vhs_red = "#ff6b6b"
+chrome = "#dfe6e9"
+dark_chrome = "#636e72"
+grid_purple = "#6c5ce7"
+white = "#ffffff"
+fg_dark = "#1a1a2e"
+
+[symbols]
+# Powerline separators
+sep_round = "\ue0b4"
+sep_round_left = "\ue0b6"
+sep_arrow = "\ue0b0"
+sep_arrow_left = "\ue0b2"
+
+# Icons
+prompt_arrow = "▸"
+git_icon = ""
+lambda = "Ω"
+folder = ""
+diamond = "◆"
+
+[templates]
+main = """\
+(fg grid_purple)@sep_round_left(/fg)\
+(bg grid_purple)(fg vapor_cyan) @diamond (/fg)(fg vapor_yellow)(b){{time}}(/b)(/fg)(fg vapor_cyan) @diamond (/fg)(/bg)\
+(bg vapor_pink)(fg grid_purple)@sep_arrow(/fg)(/bg)\
+(bg vapor_pink)(fg fg_dark) @lambda (/fg)(/bg)\
+(bg vapor_cyan)(fg vapor_pink)@sep_arrow(/fg)(/bg)\
+(bg vapor_cyan)(fg fg_dark) @folder {{pwd_short}} (/fg)(/bg)\
+{{#if git_branch}}\
+(bg vapor_purple)(fg vapor_cyan)@sep_arrow(/fg)(/bg)\
+(bg vapor_purple)(fg white) @git_icon {{git_branch}}{{#if (gt git_modified 0)}} (fg vapor_yellow)✿{{git_modified}}(/fg){{/if}}{{#if (gt git_staged 0)}} (fg vapor_blue)+{{git_staged}}(/fg){{/if}}{{#if (gt git_untracked 0)}} ?{{git_untracked}}{{/if}} (/fg)(/bg)\
+(fg vapor_purple)@sep_round(/fg)\
+{{else}}\
+(fg vapor_cyan)@sep_round(/fg)\
+{{/if}}
+(fg dark_chrome)〰〰(/fg)
+{{#if (eq exit_code 0)}}(fg vapor_pink)▸(/fg)(fg vapor_cyan)▸(/fg)(fg vapor_purple)▸(/fg) {{else}}(fg vhs_red)⟨{{exit_code}}⟩ ▸▸▸(/fg) {{/if}}"""
+
+transient = """(fg dark_chrome){{time}}(/fg) {{#if (eq exit_code 0)}}(fg dark_chrome)▸(/fg) {{else}}(fg vhs_red)▸(/fg) {{/if}}"""
+
+right = ""

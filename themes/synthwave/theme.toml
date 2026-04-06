@@ -1,0 +1,58 @@
+# Synthwave Theme - 80s Retro Future
+# Inspired by synthwave/outrun aesthetics, sunset grids, and retro futurism
+# Hot pink, purple, orange gradients with chrome accents
+
+name = "synthwave"
+description = "80s retro synthwave aesthetic with sunset colors and chrome"
+author = "Zush"
+version = "1.0.0"
+
+[colors]
+bg_dark = "#1a1a2e"
+bg_segment = "#16213e"
+sunset_pink = "#ff6b9d"
+sunset_purple = "#c44bc7"
+sunset_orange = "#ff8c42"
+sunset_yellow = "#ffd700"
+sunset_red = "#ff1744"
+electric_blue = "#00d4ff"
+chrome = "#e0e0e0"
+dark_chrome = "#5a5a7a"
+deep_purple = "#3d1a78"
+white = "#ffffff"
+fg_dark = "#1a1a2e"
+
+[symbols]
+# Slant separators for retro 80s aesthetic
+sep_slant = "\ue0bc"
+sep_slant_left = "\ue0be"
+
+# Icons
+prompt_arrow = "▷"
+git_icon = ""
+lambda = "Λ"
+folder = ""
+sun_left = "◐"
+sun_right = "◑"
+
+[templates]
+main = """\
+(fg deep_purple)@sep_slant_left(/fg)\
+(bg deep_purple)(fg sunset_orange) @sun_left (/fg)(fg sunset_yellow)(b){{time}}(/b)(/fg)(fg sunset_orange) @sun_right (/fg)(/bg)\
+(bg sunset_pink)(fg deep_purple)@sep_slant(/fg)(/bg)\
+(bg sunset_pink)(fg fg_dark) @lambda (/fg)(/bg)\
+(bg sunset_purple)(fg sunset_pink)@sep_slant(/fg)(/bg)\
+(bg sunset_purple)(fg white) @folder {{pwd_short}} (/fg)(/bg)\
+{{#if git_branch}}\
+(bg electric_blue)(fg sunset_purple)@sep_slant(/fg)(/bg)\
+(bg electric_blue)(fg fg_dark) @git_icon {{git_branch}}{{#if (gt git_modified 0)}} (fg sunset_orange)✦{{git_modified}}(/fg){{/if}}{{#if (gt git_staged 0)}} (fg sunset_yellow)+{{git_staged}}(/fg){{/if}}{{#if (gt git_untracked 0)}} ?{{git_untracked}}{{/if}} (/fg)(/bg)\
+(fg electric_blue)@sep_slant(/fg)\
+{{else}}\
+(fg sunset_purple)@sep_slant(/fg)\
+{{/if}}
+(fg dark_chrome)∿∿∿(/fg)
+{{#if (eq exit_code 0)}}(fg sunset_orange)▷(/fg)(fg sunset_pink)▷(/fg)(fg sunset_purple)▷(/fg) {{else}}(fg sunset_red)⟨{{exit_code}}⟩ ▷▷▷(/fg) {{/if}}"""
+
+transient = """(fg dark_chrome){{time}}(/fg) {{#if (eq exit_code 0)}}(fg dark_chrome)▷(/fg) {{else}}(fg sunset_red)▷(/fg) {{/if}}"""
+
+right = ""
